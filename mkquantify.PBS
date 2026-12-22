@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N mkquantify 
+#PBS -j oe
+#PBS -d /histor/wangxh/tangguodong/singlecell/data/originfile/process/mobvision/mob
+#PBS -l nodes=1:ppn=1
+#PBS -l mem=50gb  i# 申请150GB的内存空间
+#PBS -l walltime=1200:00:00
+#PBS -q gold
+
+source /histor/wangxh/tangguodong/singlecell/mobivision-v3.2/source.sh
+mobivision quantify -i /histor/wangxh/tangguodong/singlecell/data/originfile/process/mobvision/locustgenome_mobexclude \
+                     -t 12 \
+                    -f /histor/wangxh/tangguodong/singlecell/data/G-locust-FM14d-test-mozuo/ANNO_XS01KF2025030103_PM-XS01KF2025030103-06/Cleandata/14D-FM \
+                    -o /histor/wangxh/tangguodong/singlecell/data/originfile/process/mobvision/mob

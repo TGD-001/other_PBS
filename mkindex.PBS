@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N mkindexmt 
+#PBS -j oe
+#PBS -d /histor/wangxh/tangguodong/singlecell/data/originfile/process/mobvision
+#PBS -l nodes=1:ppn=1
+#PBS -l mem=50gb  i# 申请150GB的内存空间
+#PBS -l walltime=1200:00:00
+#PBS -q gold
+
+source /histor/wangxh/tangguodong/singlecell/mobivision-v3.2/source.sh
+mobivision mkindex -n locustgenome_mobmt \
+                   -f /histor/wangxh/tangguodong/singlecell/data/originfile/Lmig.trim.utf8.fa \
+                   -g /histor/wangxh/tangguodong/singlecell/data/originfile/Lmig.utf8.exclude.gtf \
+                   -m 50

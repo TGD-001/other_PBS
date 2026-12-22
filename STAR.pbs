@@ -1,0 +1,18 @@
+#!/bin/bash
+#PBS -N STAR
+#PBS -j oe
+#PBS -d /histor/wangxh/tangguodong/singlecell/data/originfile/LMV3/
+#PBS -l nodes=1:ppn=8
+#PBS -l mem=50gb  # 申请150GB的内存空间
+#PBS -l walltime=20:00:00
+#PBS -q batch
+source /histor/wangxh/tangguodong/miniconda3/etc/profile.d/conda.sh
+
+conda activate transcriptome
+
+STAR --runMode genomeGenerate \
+    --runThreadN 20 \
+    --genomeDir ./index \
+    --genomeFastaFiles new.LM.v3.chromosome_changFormat.utf8.fa\
+    --sjdbGTFfile new.LM.v3.chromosome.Annotation.utf8.mt.gtf \
+    --sjdbOverhang 149
